@@ -79,6 +79,6 @@ for num in sorted(nums):
 
 ##difference bt sort n sorted
 
-git add .
-git commit -m "Updated project"
-git push
+# git add .
+# git commit -m "Updated project"
+# git push
