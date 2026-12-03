@@ -49,24 +49,34 @@ print(m.pi)"""
 
 #creating module called calculator
 #1.
-import calculator
+# import calculator
 
-print("sum:",calculator.add(10,20))
-print("difference:",calculator.subract(10,20))
-print("product:",calculator.multiply(10,20))
-print("quotient:",calculator.divide(10,20))
+# print("sum:",calculator.add(10,20))
+# print("difference:",calculator.subract(10,20))
+# print("product:",calculator.multiply(10,20))
+# print("quotient:",calculator.divide(10,20))
 
-#2.
-from calculator import add,subract,multiply,divide
-print(add(3,4))
-print(subract(3,4))
-print(multiply(3,4))
-print(divide(3,4))
+# #2.
+# from calculator import add,subract,multiply,divide
+# print(add(3,4))
+# print(subract(3,4))
+# print(multiply(3,4))
+# print(divide(3,4))
 
-#3.
-import calculator as c
-print("sum:",c.add(10,20))
-print("difference:",c.subract(10,20))
-print("product:",c.multiply(10,20))
-print("quotient:",c.divide(10,20))
+# #3.
+# import calculator as c
+# print("sum:",c.add(10,20))
+# print("difference:",c.subract(10,20))
+# print("product:",c.multiply(10,20))
+# print("quotient:",c.divide(10,20))
 
+#class
+
+#context manager- used to manage resources automatically.it ensures that a resource is properly acquired before use and properly release after use even if error occur
+
+students=["Alice","Bob","Charlie"]
+with open("AMRITA_STUDENTS.TXT","w") as file:
+    for student in students:
+        file.write(student + "\n")
+print("student records written successfully")
+print("file closed",file.closed)
