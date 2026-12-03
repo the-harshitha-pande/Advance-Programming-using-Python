@@ -1,45 +1,66 @@
-
-
 # 1. Single Number
 def singleNumber(nums):
+    count = {}
+
     for n in nums:
-        if nums.count(n) == 1:
+        count[n] = count.get(n, 0) + 1
+
+    for n in count:
+        if count[n] == 1:
             return n
+
 print("1.", singleNumber([4, 1, 2, 1, 2]))
 
 
 # 2. Find Palindromes in a Range
 def findPalindromes(m, n):
     result = []
+
     for x in range(m, n + 1):
         if str(x) == str(x)[::-1]:
             result.append(x)
+
     return result
+
 print("2.", findPalindromes(10, 50))
 
 
 # 3. Regular Expression Matching
 import re
+
 def isMatch(s, pattern):
-    return re.fullmatch(pattern, s) is not None
+    if re.fullmatch(pattern, s):
+        return True
+    return False
+
 print("3.", isMatch("abcd", ".*"))
 
 
 # 4. Decode Ways
 def decodeWays(s):
     result = []
+
     def solve(i, word):
         if i == len(s):
             result.append(word)
             return
+
         if s[i] != '0':
             solve(i + 1, word + chr(int(s[i]) + 64))
-        if i + 1 < len(s) and 10 <= int(s[i:i+2]) <= 26:
-            solve(i + 2, word + chr(int(s[i:i+2]) + 64))
+
+        if i + 1 < len(s):
+            num = int(s[i:i+2])
+
+            if 10 <= num <= 26:
+                solve(i + 2, word + chr(num + 64))
+
     solve(0, "")
+
     print("Total ways:", len(result))
+
     for word in result:
         print(word)
+
 decodeWays("226")
 
 
@@ -54,12 +75,20 @@ def isBalanced(root):
     def height(node):
         if node is None:
             return 0
+
         left = height(node.left)
         right = height(node.right)
-        if left == -1 or right == -1 or abs(left-right) > 1:
+
+        if left == -1 or right == -1:
             return -1
+
+        if abs(left - right) > 1:
+            return -1
+
         return max(left, right) + 1
+
     return height(root) != -1
+
 root = TreeNode(1, TreeNode(2), TreeNode(3))
 print("5.", isBalanced(root))
 
@@ -67,104 +96,163 @@ print("5.", isBalanced(root))
 # 6. Reverse Integer
 def reverse(x):
     sign = -1 if x < 0 else 1
+
     ans = int(str(abs(x))[::-1]) * sign
-    if ans < -2**31 or ans > 2**31-1:
+
+    if ans < -2**31 or ans > 2**31 - 1:
         return 0
+
     return ans
+
 print("6.", reverse(-123))
 
 
 # 7. Minimize Maximum Consecutive Zeros
 from itertools import combinations
+
 def minimizeZeroBlocks(L, K):
     best = L
     answers = []
+
     for positions in combinations(range(L), K):
         s = ['0'] * L
+
         for p in positions:
             s[p] = '1'
+
         s = ''.join(s)
+
         longest = max(len(block) for block in s.split('1'))
+
         print(s, "max zeros =", longest)
+
         if longest < best:
             best = longest
             answers = [s]
+
         elif longest == best:
             answers.append(s)
+
     print("Optimal strings:", answers)
     print("Minimum longest zero block:", best)
+
 minimizeZeroBlocks(4, 2)
 
 
 # 8. Merge Triplets
 def mergeTriplets(triplets, target):
-    a = [0, 0, 0]
+    result = [0, 0, 0]
+
     for t in triplets:
-        if all(t[i] <= target[i] for i in range(3)):
+        if t[0] <= target[0] and t[1] <= target[1] and t[2] <= target[2]:
+
             for i in range(3):
-                a[i] = max(a[i], t[i])
-    return a == target
-print("8.", mergeTriplets([[2,5,3],[1,8,4],[1,7,5]], [2,7,5]))
+                result[i] = max(result[i], t[i])
+
+    return result == target
+
+print("8.", mergeTriplets(
+    [[2, 5, 3], [1, 8, 4], [1, 7, 5]],
+    [2, 7, 5]
+))
 
 
 # 9. Count and Print Palindromic Substrings
 def countPalindromicSubstrings(s):
     result = []
+
     for i in range(len(s)):
-        for start, end in [(i, i), (i, i+1)]:
+
+        for start, end in [(i, i), (i, i + 1)]:
+
             while start >= 0 and end < len(s) and s[start] == s[end]:
                 result.append(s[start:end+1])
+
                 start -= 1
                 end += 1
+
     print("Total count:", len(result))
-    print(*result, sep="\n")
+
+    for word in result:
+        print(word)
+
 countPalindromicSubstrings("ababa")
 
 
 # 10. Kth Smallest Element in BST
 def kthSmallest(root, k):
     values = []
+
     def inorder(node):
         if node:
             inorder(node.left)
             values.append(node.val)
             inorder(node.right)
+
     inorder(root)
-    return values[k-1]
-print("10.", kthSmallest(TreeNode(2, TreeNode(1), TreeNode(3)), 2))
+
+    return values[k - 1]
+
+root = TreeNode(2, TreeNode(1), TreeNode(3))
+print("10.", kthSmallest(root, 2))
 
 
 # 11. Missing Number
 def missingNumber(nums):
     n = len(nums)
-    return n * (n + 1) // 2 - sum(nums)
+
+    total = n * (n + 1) // 2
+
+    return total - sum(nums)
+
 print("11.", missingNumber([3, 0, 1]))
 
 
 # 12. Coin Change
 def coinChange(coins, amount):
     dp = [amount + 1] * (amount + 1)
+
     dp[0] = 0
+
     for i in range(1, amount + 1):
+
         for coin in coins:
             if i >= coin:
-                dp[i] = min(dp[i], dp[i-coin] + 1)
-    return dp[amount] if dp[amount] <= amount else -1
+                dp[i] = min(dp[i], dp[i - coin] + 1)
+
+    if dp[amount] == amount + 1:
+        return -1
+
+    return dp[amount]
+
 print("12.", coinChange([1, 2, 5], 11))
 
 
 # 13. Cheapest Flights Within K Stops
 def findCheapestPrice(n, flights, src, dst, k):
     cost = [float('inf')] * n
+
     cost[src] = 0
-    for _ in range(k + 1):
+
+    for i in range(k + 1):
         new_cost = cost.copy()
+
         for u, v, price in flights:
             if cost[u] != float('inf'):
                 new_cost[v] = min(new_cost[v], cost[u] + price)
+
         cost = new_cost
-    return cost[dst] if cost[dst] != float('inf') else -1
-print("13.", findCheapestPrice(4, [[0,1,100],[1,2,100],[2,3,200],[1,3,600]], 0, 3, 1))
+
+    if cost[dst] == float('inf'):
+        return -1
+
+    return cost[dst]
+
+print("13.", findCheapestPrice(
+    4,
+    [[0, 1, 100], [1, 2, 100], [2, 3, 200], [1, 3, 600]],
+    0, 3, 1
+))
 
 
 # 14. Merge K Sorted Linked Lists
@@ -173,42 +261,60 @@ class ListNode:
         self.val = val
         self.next = next
 
+def make_list(values):
+    dummy = ListNode()
+    current = dummy
+
+    for value in values:
+        current.next = ListNode(value)
+        current = current.next
+
+    return dummy.next
+
 def mergeKLists(lists):
     values = []
+
     for head in lists:
         while head:
             values.append(head.val)
             head = head.next
-    dummy = ListNode()
-    current = dummy
-    for value in sorted(values):
-        current.next = ListNode(value)
-        current = current.next
-    return dummy.next
 
-def make_list(values):
+    values.sort()
+
     dummy = ListNode()
     current = dummy
+
     for value in values:
         current.next = ListNode(value)
         current = current.next
+
     return dummy.next
 
-head = mergeKLists([make_list([1,4,5]), make_list([1,3,4]), make_list([2,6])])
-out = []
+head = mergeKLists([
+    make_list([1, 4, 5]),
+    make_list([1, 3, 4]),
+    make_list([2, 6])
+])
+
+output = []
+
 while head:
-    out.append(head.val)
+    output.append(head.val)
     head = head.next
-print("14.", out)
+
+print("14.", output)
 
 
 # 15. Reverse Bits (32-bit)
 def reverseBits(n):
     result = 0
-    for _ in range(32):
+
+    for i in range(32):
         result = result * 2 + (n % 2)
-        n //= 2
+        n = n // 2
+
     return result
+
 print("15.", reverseBits(43261596))
 
 
@@ -216,12 +322,16 @@ print("15.", reverseBits(43261596))
 def separateLettersAndNumbers(s):
     letters = ""
     digits = ""
+
     for ch in s:
         if ch.isalpha():
             letters += ch
+
         elif ch.isdigit():
             digits += ch
+
     return [letters, digits]
+
 print("16.", separateLettersAndNumbers("a1b2c3d4"))
 
 
