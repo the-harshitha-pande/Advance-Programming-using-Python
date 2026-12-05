@@ -1,6 +1,3 @@
-# APP Assignment - Solutions (Q1 to Q65)
-# Questions with input() need typed input, so run each question separately
-
 # Q1: Single Number
 # Solves: finds the one element that appears only once (all others appear twice)
 # Constraints:
